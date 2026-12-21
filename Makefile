@@ -1,11 +1,19 @@
 
-INVENTORY_DIR = ./inventory/
-GROUPS = all
+INVENTORY_DIR	= ./inventory/
+GROUPS			= all
+
+CORE_PLAYBOOK	= site.yml 
+
+all:
+	ansible-playbook ${CORE_PLAYBOOK}
+
+format:
+	ansible-lint --fix ${CORE_PLAYBOOK}
 
 ping:
 	ansible ${GROUPS} -m ping
 
-inventory-graph:
+graph:
 	ansible-inventory --graph
 
-.PHONY: inventory-ping inventory-graph
+.PHONY: all format ping graph
