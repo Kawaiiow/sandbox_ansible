@@ -1,0 +1,6 @@
+---
+- name: Apply common and Hermes Agent configuration
+  hosts: hermeses
+  become: true
+  roles:
+    - common

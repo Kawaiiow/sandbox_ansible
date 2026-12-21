@@ -1,0 +1,4 @@
+---
+common_apt_cache_valid_time: 3600
+common_apt_upgrade_type: safe
+common_apt_autoremove: true

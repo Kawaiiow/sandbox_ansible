@@ -1,0 +1,16 @@
+---
+- name: Update apt cache and upgrade packages
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: "{{ common_apt_cache_valid_time }}"
+    upgrade: "{{ common_apt_upgrade_type }}"
+    dpkg_options: "force-confdef,force-confold"
+  when: ansible_facts['distribution'] == "Ubuntu"
+
+- name: Remove unused apt dependencies
+  ansible.builtin.apt:
+    autoremove: true
+    autoclean: true
+  when:
+    - ansible_facts['distribution'] == "Ubuntu"
+    - common_apt_autoremove | bool
