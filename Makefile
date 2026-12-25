@@ -11,6 +11,12 @@ all:
 check:
 	ansible-playbook ${CORE_PLAYBOOK} --check
 
+syntax-check:
+	ANSIBLE_ASK_VAULT_PASS=false ansible-playbook --syntax-check ${CORE_PLAYBOOK}
+
+lint:
+	ANSIBLE_ASK_VAULT_PASS=false ansible-lint
+
 format:
 	ansible-lint --fix ${CORE_PLAYBOOK}
 
@@ -33,4 +39,4 @@ vault-setup:
 vault-edit:
 	ansible-vault edit "${VAULT_FILE}"
 
-.PHONY: all check format ping graph vault-setup vault-edit
+.PHONY: all check syntax-check lint format ping graph vault-setup vault-edit
